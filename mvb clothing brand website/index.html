@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MVB Clothing Brand | Wear Your Confidence</title>
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #f5f0e6;
+      color: #111;
+    }
+
+    :root {
+      --black: #111111;
+      --gold: #c6a15b;
+      --cream: #f5f0e6;
+      --white: #ffffff;
+    }
+
+    /* HEADER */
+
+    .header {
+      min-height: 100vh;
+      width: 100%;
+
+      background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)),
+        url("mvb-logo.jpeg");
+
+      background-position: center;
+      background-size: cover;
+      position: relative;
+    }
+
+    nav {
+      display: flex;
+      padding: 20px 6%;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0,0,0,0.75);
+    }
+
+    .logo {
+      height: 55px;
+      width: 55px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      transition: 0.3s;
+    }
+
+    .logo:hover {
+      transform: scale(1.08);
+    }
+
+    .nav-link {
+      flex: 1;
+      text-align: right;
+    }
+
+    .nav-link ul li {
+      list-style: none;
+      display: inline-block;
+      padding: 8px 15px;
+    }
+
+    .nav-link ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .nav-link ul li a:hover {
+      color: var(--gold);
+    }
+
+    .nav-link ul li::after {
+      content: '';
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      display: block;
+      margin: auto;
+      transition: 0.3s;
+    }
+
+    .nav-link ul li:hover::after {
+      width: 100%;
+    }
+
+    nav .fa-bars,
+    nav .fa-times {
+      display: none;
+      color: var(--gold);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* HERO SECTION */
+
+    .text-box {
+      width: 90%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+    }
+
+    .text-box h1 {
+      font-size: 65px;
+      font-weight: 800;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+    }
+
+    .text-box p {
+      color: var(--gold);
+      font-size: 17px;
+      letter-spacing: 2px;
+      margin-bottom: 35px;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--gold);
+      border: 2px solid var(--gold);
+      padding: 14px 35px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .hero-btn:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    /* GENERAL SECTIONS */
+
+    .designs,
+    .campus,
+    .facilities {
+      width: 88%;
+      margin: auto;
+      text-align: center;
+      padding-top: 90px;
+    }
+
+    .section-title {
+      font-size: 34px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title span {
+      color: var(--gold);
+    }
+
+    .section-description {
+      color: #777;
+      font-size: 14px;
+      line-height: 24px;
+      margin-bottom: 35px;
+    }
+
+    /* ROW */
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    /* DESIGNS */
+
+    .design-col {
+      flex: 1 1 250px;
+      background: var(--black);
+      color: white;
+      border-radius: 8px;
+      padding: 35px 20px;
+      margin-bottom: 20px;
+      transition: 0.3s;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .design-col:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .design-col p {
+      color: #ccc;
+      font-size: 13px;
+      line-height: 23px;
+      margin-top: 15px;
+    }
+
+    .design-col strong {
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .design-col h3 {
+      color: var(--gold);
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    /* PRODUCT GALLERY */
+
+    .campus-col {
+      flex: 1 1 200px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .campus-col img {
+      width: 100%;
+      height: 320px;
+      object-fit: contain;
+      display: block;
+      background: white;
+      transition: 0.5s;
+    }
+
+    .campus-col:hover img {
+      transform: scale(1.03);
+    }
+
+    .layer {
+      background: rgba(0,0,0,0);
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: 0.4s;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .layer:hover {
+      background: rgba(0,0,0,0.65);
+    }
+
+    .layer h3 {
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 700;
+      opacity: 0;
+      transition: 0.4s;
+      text-transform: uppercase;
+    }
+
+    .layer:hover h3 {
+      opacity: 1;
+    }
+
+    /* TRACKSUITS */
+
+    .facilities-col {
+      flex: 1 1 180px;
+      margin-bottom: 25px;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .facilities-col:hover {
+      transform: translateY(-6px);
+    }
+
+    .facilities-col img {
+      width: 100%;
+      height: 280px;
+      object-fit: contain;
+      background: white;
+      display: block;
+    }
+
+    .facilities-col h3 {
+      padding: 15px;
+      color: var(--black);
+      font-size: 14px;
+    }
+
+    /* DENIM JACKET */
+
+    .denim-col {
+      width: 300px;
+      margin: auto;
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+      background: white;
+    }
+
+    .denim-col img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      border-radius: 8px;
+    }
+
+    /* CALL TO ACTION */
+
+    .cta {
+      margin: 100px auto;
+      width: 88%;
+
+      background:
+        linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.85)),
+        url("mvb-logo.jpeg");
+
+      background-position: center;
+      background-size: cover;
+      border-radius: 10px;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .cta h1 {
+      color: white;
+      font-size: 38px;
+      margin-bottom: 35px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .cta h1 span {
+      color: var(--gold);
+    }
+
+    /* FOOTER */
+
+    .footer {
+      width: 100%;
+      background: var(--black);
+      text-align: center;
+      padding: 45px 20px;
+      color: white;
+    }
+
+    .footer h2 {
+      color: var(--gold);
+      font-size: 28px;
+      margin-bottom: 15px;
+      letter-spacing: 3px;
+    }
+
+    .footer p {
+      color: #bbb;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    .icons a {
+      color: var(--gold);
+      font-size: 23px;
+      margin: 0 12px;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .icons a:hover {
+      color: white;
+    }
+
+    .footer small {
+      display: block;
+      color: #777;
+      margin-top: 25px;
+    }
+
+    /* MOBILE RESPONSIVENESS */
+
+    @media screen and (max-width: 700px) {
+
+      /* HERO */
+
+      .text-box h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+      }
+
+      .text-box p {
+        font-size: 13px;
+      }
+
+      /* NAVIGATION */
+
+      nav .fa-bars {
+        display: block;
+      }
+
+      .nav-link {
+        position: fixed;
+        background: var(--black);
+        height: 100vh;
+        width: 230px;
+        top: 0;
+        right: -230px;
+        text-align: left;
+        z-index: 10;
+        transition: 0.4s;
+        padding-top: 20px;
+      }
+
+      .nav-link .fa-times {
+        display: block;
+        margin: 15px 20px;
+      }
+
+      .nav-link ul {
+        padding: 20px;
+      }
+
+      .nav-link ul li {
+        display: block;
+        padding: 18px 10px;
+      }
+
+      /* SECTION HEADINGS */
+
+      .section-title {
+        font-size: 25px;
+      }
+
+      .design-col {
+        flex-basis: 100%;
+      }
+
+      /* PRODUCT GALLERY */
+
+      .campus {
+        width: 96%;
+        padding-top: 50px;
+      }
+
+      .campus .row {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .campus-col {
+        width: 100%;
+        flex: none;
+        margin: 0 auto 15px;
+        border-radius: 10px;
+        overflow: hidden;
+        background: white;
+      }
+
+      .campus-col img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        aspect-ratio: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* TRACKSUITS */
+
+      .facilities {
+        width: 96%;
+        padding-top: 50px;
+      }
+
+      .facilities .row {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .facilities-col {
+        width: 100%;
+        flex: none;
+        margin-bottom: 20px;
+      }
+
+      .facilities-col img {
+        width: 100%;
+        height: auto;
+        max-height: none;
+        object-fit: contain;
+        display: block;
+      }
+
+      /* DENIM JACKET */
+
+      .denim-col {
+        width: 100%;
+        max-width: 100%;
+        margin: auto;
+      }
+
+      .denim-col img {
+        width: 100%;
+        height: auto;
+        object-fit: contain;
+      }
+
+      /* CTA */
+
+      .cta {
+        width: 94%;
+        padding: 70px 15px;
+      }
+
+      .cta h1 {
+        font-size: 25px;
+      }
+
+      /* FOOTER */
+
+      .footer h2 {
+        font-size: 23px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <section class="header" id="home">
+
+    <nav>
+
+      <a href="#home">
+        <img class="logo" src="mvb-logo.jpeg" alt="MVB logo">
+      </a>
+
+      <div class="nav-link" id="navLinks">
+
+        <i class="fa fa-times"
+          onclick="hideMenu()"
+          aria-label="Close menu"></i>
+
+        <ul>
+          <li><a href="#home">HOME</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#tees">COLLECTIONS</a></li>
+          <li><a href="#tracksuits">TRACKSUITS</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+
+      </div>
+
+      <i class="fa fa-bars"
+        onclick="showMenu()"
+        aria-label="Open menu"></i>
+
+    </nav>
+
+    <div class="text-box">
+
+      <h1>MVB CLOTHING BRAND</h1>
+
+      <p>IT'S NOT JUST A BRAND. IT'S A STATEMENT.</p>
+
+      <a href="#tees" class="hero-btn">
+        EXPLORE COLLECTION
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT / DESIGNS -->
+
+  <section class="designs" id="about">
+
+    <h1 class="section-title">
+      WEAR YOUR <span>CONFIDENCE</span>
+    </h1>
+
+    <p class="section-description">
+      Everyday style. Unmistakable attitude.
+    </p>
+
+    <div class="row">
+
+      <div class="design-col">
+        <h3>THE MVB LOOK</h3>
+
+        <strong>Own the look. Own the moment.</strong>
+
+        <p>
+          Fashion is more than what you wear.
+          Make every entrance unforgettable with MVB.
+        </p>
+      </div>
+
+      <div class="design-col">
+        <h3>THE MVB STYLE</h3>
+
+        <strong>Be bold. Be different. Be unforgettable.</strong>
+
+        <p>
+          Your style tells your story.
+          Stand out, break the ordinary and let your fashion do the talking.
+        </p>
+      </div>
+
+      <div class="design-col">
+        <h3>THE MVB FIT</h3>
+
+        <strong>The perfect fit. The perfect confidence.</strong>
+
+        <p>
+          Step into comfort, embrace your uniqueness
+          and wear your confidence like never before.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- MVB T-SHIRTS -->
+
+  <section class="campus" id="tees">
+
+    <h1 class="section-title">
+      MVB <span>T-SHIRTS</span>
+    </h1>
+
+    <p class="section-description">
+      Make a statement with every outfit.
+    </p>
+
+    <div class="row">
+
+      <div class="campus-col">
+        <img src="mvb-polo1.jpeg" alt="MVB T-shirt">
+        <div class="layer"><h3>MVB T-shirt</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-polo3.jpeg" alt="MVB T-shirt">
+        <div class="layer"><h3>MVB T-shirt</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-polo2.jpeg" alt="MVB T-shirt">
+        <div class="layer"><h3>MVB T-shirt</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-polo4.jpeg" alt="MVB T-shirt">
+        <div class="layer"><h3>MVB T-shirt</h3></div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- PLAIN T-SHIRTS -->
+
+  <section class="campus">
+
+    <h1 class="section-title">
+      PLAIN <span>T-SHIRTS</span>
+    </h1>
+
+    <p class="section-description">
+      Simple. Clean. Stylish.
+    </p>
+
+    <div class="row">
+
+      <div class="campus-col">
+        <img src="mvb-polo5.jpeg" alt="Plain MVB T-shirt">
+        <div class="layer"><h3>PLAIN T-shirt</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-polo-plane-black.jpeg" alt="Black plain T-shirt">
+        <div class="layer"><h3>PLAIN T-shirt</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-long-sleeve-poplo-white.jpeg" alt="White long sleeve polo">
+        <div class="layer"><h3>LONG SLEEVE</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-long-sleeve-poplo-black.jpeg" alt="Black long sleeve polo">
+        <div class="layer"><h3>LONG SLEEVE</h3></div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SWEATERS -->
+
+  <section class="campus">
+
+    <h1 class="section-title">
+      MVB <span>SWEATERS</span>
+    </h1>
+
+    <p class="section-description">
+      Comfort meets class. Upgrade your everyday style.
+    </p>
+
+    <div class="row">
+
+      <div class="campus-col">
+        <img src="mvb-zipup-hoodie1.jpeg" alt="MVB zip-up hoodie">
+        <div class="layer"><h3>ZIP-UP HOODIE</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-upanddown-red.jpeg" alt="Red MVB set">
+        <div class="layer"><h3>MVB SET</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-zipup-hoodie2.jpeg" alt="MVB hoodie">
+        <div class="layer"><h3>ZIP-UP HOODIE</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-upanddownblack.jpeg" alt="Black MVB set">
+        <div class="layer"><h3>MVB SET</h3></div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SLEEVELESS AND TANK TOPS -->
+
+  <section class="campus">
+
+    <h1 class="section-title">
+      SLEEVELESS & <span>TANK TOPS</span>
+    </h1>
+
+    <p class="section-description">
+      Stay cool. Stay confident. Stay stylish.
+    </p>
+
+    <div class="row">
+
+      <div class="campus-col">
+        <img src="mvb-handless.jpeg" alt="MVB sleeveless shirt">
+        <div class="layer"><h3>SLEEVELESS</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-handless2.jpeg" alt="MVB sleeveless shirt">
+        <div class="layer"><h3>SLEEVELESS</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-tanktop-black.jpeg" alt="Black tank top">
+        <div class="layer"><h3>TANK TOP</h3></div>
+      </div>
+
+      <div class="campus-col">
+        <img src="mvb-tanktop-white.jpeg" alt="White tank top">
+        <div class="layer"><h3>TANK TOP</h3></div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- TRACKSUITS -->
+
+  <section class="facilities" id="tracksuits">
+
+    <h1 class="section-title">
+      MVB <span>TRACKSUITS</span>
+    </h1>
+
+    <p class="section-description">
+      The perfect fit. The perfect confidence.
+    </p>
+
+    <div class="row">
+
+      <div class="facilities-col">
+        <img src="mvb-tracksuit3.jpeg" alt="MVB tracksuit">
+        <h3>MVB TRACKSUIT</h3>
+      </div>
+
+      <div class="facilities-col">
+        <img src="mvb-tracksuit4.jpeg" alt="MVB tracksuit">
+        <h3>MVB TRACKSUIT</h3>
+      </div>
+
+      <div class="facilities-col">
+        <img src="mvb-tracksuit5.jpeg" alt="MVB tracksuit">
+        <h3>MVB TRACKSUIT</h3>
+      </div>
+
+      <div class="facilities-col">
+        <img src="mvb-tracksuit2.jpeg" alt="MVB tracksuit">
+        <h3>MVB TRACKSUIT</h3>
+      </div>
+
+      <div class="facilities-col">
+        <img src="mvb-tracksuit1.jpeg" alt="MVB tracksuit">
+        <h3>MVB TRACKSUIT</h3>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- DENIM JACKET -->
+
+  <section class="campus">
+
+    <h1 class="section-title">
+      MVB <span>DENIM JACKET</span>
+    </h1>
+
+    <p class="section-description">
+      A timeless look. An unforgettable statement.
+    </p>
+
+    <div class="row">
+
+      <div class="denim-col">
+        <img src="mvb-danem-jacket.jpeg" alt="MVB denim jacket">
+        <div class="layer"><h3>MVB DENIM</h3></div>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CALL TO ACTION -->
+
+  <section class="cta" id="contact">
+
+    <h1>GET YOUR <span>MVB</span> NOW</h1>
+
+    <a href="https://wa.me/2347078011966"
+      class="hero-btn"
+      target="_blank"
+      rel="noopener noreferrer">
+
+      <i class="fab fa-whatsapp"></i>
+      ORDER ON WHATSAPP
+
+    </a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <section class="footer">
+
+    <h2>MVB CLOTHING BRAND</h2>
+
+    <p>
+      It's not just a brand. It's a statement.
+      <br>
+      Wear your confidence.
+    </p>
+
+    <div class="icons">
+
+      <a href="https://wa.me/2347078011966"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp">
+
+        <i class="fab fa-whatsapp"></i>
+
+      </a>
+
+    </div>
+
+    <small>
+      Copyright &copy; 2026 MVB Clothing Brand. All Rights Reserved.
+    </small>
+
+  </section>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    const navLinks = document.getElementById("navLinks");
+
+    function showMenu() {
+      navLinks.style.right = "0";
+    }
+
+    function hideMenu() {
+      navLinks.style.right = "-230px";
+    }
+
+    // Close menu after clicking a navigation link
+
+    document.querySelectorAll(".nav-link a").forEach(link => {
+      link.addEventListener("click", hideMenu);
+    });
+
+  </script>
+
+</body>
+</html>
